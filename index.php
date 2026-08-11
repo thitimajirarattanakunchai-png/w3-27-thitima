@@ -1,149 +1,270 @@
+<?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Game Store</title>
+
 <style>
-    <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: "Tahoma", sans-serif;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body{
-    background: transparent
-    padding:40px;
-}
+        body {
+            background: linear-gradient(180deg, #FCDEE2 0%, #fff5f7 100%);
+            color: #5c3843;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
 
-.container{
-    width:90%;
-    margin:auto;
-    background:#fff;
-    border:4px solid hotpink;
-    border-radius:20px;
-    padding:25px;
-    box-shadow:0 10px 20px rgba(255,105,180,0.3);
-}
+        /* ── NAVBAR ── */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 18px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #FFC6CF;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(249, 172, 192, 0.15);
+        }
 
-h2{
-    text-align:center;
-    color:#ff1493;
-    margin-bottom:20px;
-}
+        .navbar .logo {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #F9ACC0, #e0728c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 0.5px;
+        }
 
-a{
-    display:inline-block;
-    text-decoration:none;
-    background:#ff69b4;
-    color:white;
-    padding:10px 18px;
-    border-radius:10px;
-    margin-bottom:20px;
-    transition:.3s;
-}
+        .navbar nav a {
+            position: relative;
+            color: #7a4f5b;
+            text-decoration: none;
+            margin-left: 32px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.25s;
+        }
 
-a:hover{
-    background:#ff1493;
-}
+        .navbar nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0%;
+            height: 2px;
+            background: #F9ACC0;
+            transition: width 0.25s;
+        }
 
-table{
-    width:100%;
-    border-collapse:collapse;
-    text-align:center;
-}
+        .navbar nav a:hover { color: #d85c77; }
+        .navbar nav a:hover::after { width: 100%; }
 
-table thead{
-    background:#ff69b4;
-    color:white;
-}
+        /* ── HEADER ── */
+        .page-header {
+            max-width: 1200px;
+            margin: 48px auto 8px;
+            padding: 0 48px;
+        }
 
-table th,
-table td{
-    border:1px solid #ffb6c1;
-    padding:12px;
-}
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #5c3843;
+        }
 
-table tr:nth-child(even){
-    background:#fff0f5;
-}
+        .page-header p {
+            margin-top: 6px;
+            color: #9e6372;
+            font-size: 14px;
+        }
 
-table tr:hover{
-    background:#ffe4ec;
-}
+        /* ── TABLE CARD WRAPPER ── */
+        .table-wrap {
+            max-width: 1200px;
+            margin: 32px auto 70px;
+            padding: 0 48px;
+        }
 
-img{
-    width:180px;
-    border-radius:10px;
-    border:3px solid pink;
-    padding:3px;
-}
-</style>
-</style>
-</head>
-<body>
-    
+        .table-card {
+            background: #ffffff;
+            border: 2px solid #FFC6CF;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(249, 172, 192, 0.25);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #6e3c49;
+            background: #FCDEE2;
+            padding: 16px 20px;
+            border-bottom: 2px solid #FFC6CF;
+        }
+
+        tbody td {
+            padding: 14px 20px;
+            font-size: 14px;
+            color: #4a2c35;
+            border-bottom: 1px solid #FCDEE2;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #fff0f3;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cover-thumb {
+            width: 200px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            border: 2px solid #FFC6CF;
+            box-shadow: 0 4px 10px rgba(249, 172, 192, 0.3);
+        }
+
+        .cell-id {
+            color: #a36877;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .cell-name {
+            font-weight: 600;
+            color: #3b2027;
+        }
+
+        .cell-price {
+            font-weight: 700;
+            color: #d85c77;
+        }
+
+        .badge-type {
+            display: inline-block;
+            background: #FCDEE2;
+            color: #7a3a49;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid #FFC6CF;
+        }
+
+        /* ── ERROR / EMPTY ── */
+        .message {
+            text-align: center;
+            padding: 50px 20px;
+            color: #a36877;
+            font-size: 15px;
+        }
+
+        .message.error { color: #e54848; }
+    </style>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">⚡ Stole</div>
+        <nav>
+            <a href="index.php">Home</a>
+            <a href="game_type.php">Game Types</a>
+            <a href="add_game.php">Game add</a>
+            <a href="manage_game.php">Manage game</a>
+        </nav>
+    </div>
+
+    <div class="page-header">
+        <h1>All Games</h1>
+        <p>รายการเกมทั้งหมดในร้าน</p>
+    </div>
+
+    <!-- GAME TABLE -->
     <?php
-        // Report all PHP errors
     error_reporting(E_ALL);
-
-    // Force errors to be displayed on the screen
     ini_set('display_errors', 1);
     ini_set('display_startup_errors', 1);
 
-        include 'action/connect.php';
-
-        // $con = false
-        // !$con = true
-
-        //if(!$con){
-        //echo 'Can Not Connect DB.';
-        //}else{
-            //echo 'Connect Success.';
-            //}
-
-            //      เลือก ทั้งหมด จาก ตราราง game
-            $sql = "SELECT * FROM games";
-            //                  ทำงานที่ไหน, ทำอะไร
-            $result = mysqli_query($con, $sql);
-            //ทดสอบ
-            //var_dump($result);
+    include 'action/connect.php';
     ?>
 
-<a href="game_type.php">game_type </a>
+    <div class="table-wrap">
+        <div class="table-card">
+        <?php
+        if(!$con){
+            echo '<div class="message error">Cannot connect to database.</div>';
+        } else {
 
-    <table border=1>
-        <thead>
-            <th>รหัสเกม</th>
-            <th>ชื่อเกม</th>
-            <th>ราคา</th>
-            <th>ภาพปก</th>
-            <th>ประเภท</th>
-        </thead>
-   
-    <?php
-        foreach($result as $game){
-            // var_dump($game);
-            // $game["game_name"]
-                    ?>
-                    <tr>
-                        <td> <?= $game["game_id"]?> </td>
-                        <td> <?= $game["game_name"]?> </td>
-                        <td> <?= $game["game_price"]?> </td>
-                        <td>
-                        <img
-                          src="<?= $game["game_cover"] ?>"
-                          style="width:200px"
-                        >
-                    </td>
-                    <td> <?= $game["type_id"] ?> </td>
-                    </tr>
-                    <?php
-            }   
+            $sql = "SELECT * FROM games";
+            $result = mysqli_query($con, $sql);
+
+            if(!$result){
+                echo '<div class="message error">เกิดข้อผิดพลาดในการดึงข้อมูล</div>';
+            } elseif(mysqli_num_rows($result) === 0){
+                echo '<div class="message">ยังไม่มีเกมในระบบ</div>';
+            } else {
             ?>
-  </table>
+            <table>
+                <thead>
+                    <tr>
+                        <th>รหัสเกม</th>
+                        <th>ภาพปก</th>
+                        <th>ชื่อเกม</th>
+                        <th>ราคา</th>
+                        <th>ประเภท</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    while($game = mysqli_fetch_assoc($result)){
+                        ?>
+                        <tr>
+                            <td class="cell-id">#<?= htmlspecialchars($game["game_id"]) ?></td>
+                            <td><img class="cover-thumb" src="<?= htmlspecialchars($game["game_cover"]) ?>" alt="Cover"></td>
+                            <td class="cell-name"><?= htmlspecialchars($game["game_name"]) ?></td>
+                            <td class="cell-price">฿<?= number_format($game["game_price"], 2) ?></td>
+                            <td><span class="badge-type">Type <?= htmlspecialchars($game["type_id"]) ?></span></td>
+                        </tr>
+                        <?php
+                    }
+                    ?>
+                </tbody>
+            </table>
+            <?php
+            }
+        }
+        ?>
+        </div>
+    </div>
 
 </body>
 </html>
