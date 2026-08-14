@@ -9,7 +9,7 @@ error_reporting(E_ALL);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game Store</title>
 
-<style>
+    <style>
         * {
             margin: 0;
             padding: 0;
@@ -21,6 +21,8 @@ error_reporting(E_ALL);
             color: #5c3843;
             font-family: 'Poppins', sans-serif;
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         /* ── NAVBAR ── */
@@ -77,6 +79,7 @@ error_reporting(E_ALL);
             max-width: 1200px;
             margin: 48px auto 8px;
             padding: 0 48px;
+            width: 100%;
         }
 
         .page-header h1 {
@@ -97,6 +100,8 @@ error_reporting(E_ALL);
             max-width: 1200px;
             margin: 32px auto 70px;
             padding: 0 48px;
+            width: 100%;
+            flex: 1; /* เพื่อดัน footer ให้ลงไปข้างล่างสุดเสมอ */
         }
 
         .table-card {
@@ -190,7 +195,76 @@ error_reporting(E_ALL);
         }
 
         .message.error { color: #e54848; }
+
+        /* ── FOOTER ── */
+        .site-footer {
+            background: #ffffff;
+            border-top: 2px solid #FFC6CF;
+            padding: 40px 48px 20px;
+            box-shadow: 0 -4px 15px rgba(249, 172, 192, 0.1);
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center; /* จัดคอลัมน์ให้อยู่ตรงกลาง */
+            align-items: flex-start;
+            gap: 80px; /* ระยะห่างระหว่างคอลัมน์ */
+            flex-wrap: wrap;
+        }
+
+        .footer-col {
+            text-align: center; /* จัดข้อความภายในให้อยู่ตรงกลาง */
+        }
+
+        .footer-col h4 {
+            color: #5c3843;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .footer-col p {
+            font-size: 13px;
+            color: #7a4f5b;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: #7a4f5b;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #d85c77;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #FCDEE2;
+            text-align: center;
+            font-size: 12px;
+            color: #9e6372;
+        }
     </style>
+</head>
+<body>
 
     <!-- NAVBAR -->
     <div class="navbar">
@@ -265,6 +339,30 @@ error_reporting(E_ALL);
         ?>
         </div>
     </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>เมนูลัด</h4>
+                <ul>
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="game_type.php">Game Types</a></li>
+                    <li><a href="add_game.php">Game add</a></li>
+                    <li><a href="manage_game.php">Manage game</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ติดต่อเรา</h4>
+                <p>Facebook: Skyeiei shop</p>
+                <p>Email: Thitima.jirarattanakunchai@e-tech.ac.th</p>
+                <p>น.ส. ธิติมา จิรารัตนกุลชัย เลขที่ 27 BIT 2/5</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Stole. All rights reserved.</p>
+        </div>
+    </footer>
 
 </body>
 </html>
